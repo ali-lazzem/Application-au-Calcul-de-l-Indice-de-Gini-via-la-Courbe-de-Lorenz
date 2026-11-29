@@ -8,7 +8,8 @@ import re
 import os
 
 # Read the markdown file
-md_path = "/home/alil/Documents/ENSTAB/CALC SC/the presentation/project_report.md"
+import os
+md_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "project_report.md")
 with open(md_path, 'r', encoding='utf-8') as f:
     content = f.read()
 
@@ -289,7 +290,7 @@ html_doc = f"""<!DOCTYPE html>
 </html>"""
 
 # Write HTML file
-html_path = "/home/alil/Documents/ENSTAB/CALC SC/the presentation/Rapport_Gini_Interpolation_Integration.html"
+html_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Rapport_Gini_Interpolation_Integration.html")
 with open(html_path, 'w', encoding='utf-8') as f:
     f.write(html_doc)
 

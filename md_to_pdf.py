@@ -8,7 +8,8 @@ import os
 import sys
 
 # Read the markdown file
-md_path = "/home/alil/Documents/ENSTAB/CALC SC/the presentation/project_report.md"
+import os
+md_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "project_report.md")
 with open(md_path, 'r', encoding='utf-8') as f:
     content = f.read()
 
@@ -41,7 +42,7 @@ try:
 except ImportError:
     HAS_FPDF = False
 
-output_pdf = "/home/alil/Documents/ENSTAB/CALC SC/the presentation/Rapport_Gini_Interpolation_Integration.pdf"
+output_pdf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Rapport_Gini_Interpolation_Integration.pdf")
 
 def generate_with_weasyprint():
     """Generate PDF using weasyprint from HTML"""
